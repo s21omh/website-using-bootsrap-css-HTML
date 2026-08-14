@@ -1,0 +1,176 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Theme variables */
+:root {
+    --primary: #2f8f4a; /* main green */
+    --primary-dark: #236a37; /* darker green for hover/borders */
+    --on-primary: #260a0a; /* text on primary */
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+header {
+    background-image: linear-gradient(rgba(0, 0, 0, .65), rgba(0, 0, 0, .65)), url("../images/liberation-war.jpg");
+    background-size: cover;
+    background-position: center;
+    padding: 5rem 0;
+}
+
+header .container {
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+main section {
+    position: relative;
+    z-index: 1;
+}
+
+/* For simple stacked content sections (like 'Remembering 1971'),
+   ensure column children flow vertically instead of in a row. */
+.row.align-items-center.g-4 > [class*="col-"] {
+    display: block;
+}
+
+/* Center buttons in simple stacked sections */
+.row.align-items-center.g-4 > [class*="col-"] a.btn {
+    display: block;
+    width: max-content;
+    margin: 1rem auto 0;
+}
+
+@media (max-width: 767.98px) {
+    header {
+        padding: 4rem 0;
+    }
+
+    header .container {
+        min-height: 320px;
+    }
+}
+
+.card {
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* Green theme: override Bootstrap 'dark' utilities and buttons without changing markup */
+.bg-dark:not(header) {
+    background-color: var(--primary) !important;
+    color: var(--on-primary) !important;
+}
+
+.navbar-dark .navbar-brand,
+.navbar-dark .navbar-nav .nav-link {
+    color: rgba(255,255,255,0.95);
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link.active {
+    color: #eaf7ef;
+}
+
+.btn-dark {
+    background-color: var(--primary);
+    border-color: var(--primary-dark);
+    color: var(--on-primary);
+}
+
+.btn-dark:hover,
+.btn-dark:focus {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+    color: var(--on-primary);
+}
+
+.btn-outline-dark {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-outline-dark:hover {
+    background-color: var(--primary);
+    color: var(--on-primary);
+}
+
+.badge.bg-dark {
+    background-color: var(--primary-dark) !important;
+    color: var(--on-primary) !important;
+}
+
+/* Ensure gallery cards align and images are cropped uniformly */
+.gallery-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.gallery-card .card-img-top {
+    height: 220px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.gallery-card .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    flex: 1 1 auto;
+}
+
+.gallery-card .card-body .btn {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* push the first button group to the bottom so buttons align across cards */
+.gallery-card .card-body .btn:first-of-type {
+    margin-top: auto;
+}
+
+/* Ensure grid columns and cards stretch to the same height */
+.row.g-4 > [class*="col-"] > .card {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+}
+
+.gallery-card .card-img-top {
+    flex: 0 0 auto;
+}
+
+/* Make card titles uniform height to keep card content aligned */
+.gallery-card .card-body h2.h5 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 3.2rem; /* two lines at ~1.6rem each */
+}
+
+/* Logo sizing for navbar */
+.site-logo {
+    height: 32px;
+    width: auto;
+    margin-right: .5rem;
+    vertical-align: middle;
+}
